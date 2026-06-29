@@ -2,9 +2,9 @@ import { act, useState } from 'react'
 import './App.css'
 
 export default function App() {
-  const [isActive, setIsActive] = useState(true);
-  const [isActive2, setIsActive2] = useState(true);
-  const [isActive3, setIsActive3] = useState(true);
+  const [isActiveGen, setIsActive] = useState(true);
+  const [isActiveEdu, setIsActive2] = useState(true);
+  const [isActiveExp, setIsActive3] = useState(true);
   const [genInfo, setGenInfo] = useState({name:'', email:'', phone:''});
   const [eduInfo, setEduInfo] = useState({schoolName:'', titleOfStudy:'', startDate:'', endDate:''});
   const [expInfo, setExpInfo] = useState({companyName:'', title:'', responsibilities:'', expStart:'', expEnd:''})
@@ -14,14 +14,14 @@ export default function App() {
     setGenInfo({...genInfo, name: e.target.inputName.value,
       email: e.target.inputEmail.value, phone: e.target.inputPhone.value}
     );
-    setIsActive(!isActive);
+    setIsActive(!isActiveGen);
   }
   const handleSubmit2 = (e) =>{
     e.preventDefault();
     setEduInfo({...eduInfo, schoolName: e.target.inputSchool.value, titleOfStudy: e.target.inputStudy.value,
       startDate: e.target.inputEduFrom.value, endDate: e.target.inputEduTo.value}
     );
-    setIsActive2(!isActive2);
+    setIsActive2(!isActiveEdu);
   }
   const handleSubmit3 = (e) =>{
     e.preventDefault();
@@ -29,16 +29,17 @@ export default function App() {
       responsibilities: e.target.inputResponsibilities.value, expStart: e.target.inputExpStart.value,
       expEnd: e.target.inputExpEnd.value}
     );
-    setIsActive3(!isActive3);
+    setIsActive3(!isActiveExp);
   }
+
   function handleEdit(){
-    setIsActive(!active);
+    setIsActive(!isActiveGen);
   }
   function handleEdit2(){
-    setIsActive2(!active2);
+    setIsActive2(!isActiveEdu);
   }
   function handleEdit3(){
-    setIsActive3(!active3);
+    setIsActive3(!activeExp);
   }
 
   return(
@@ -46,27 +47,27 @@ export default function App() {
     <h1>CV Application</h1>
     <div>
       <h2>General Information</h2>
-      <GeneralInfo isActive={isActive} handleSubmit={handleSubmit} genInfo={genInfo} />
+      <GeneralInfo isActiveGen={isActiveGen} handleSubmit={handleSubmit} genInfo={genInfo} />
     </div>
     <div>
       <h2>Education informatiom</h2>
-      <EducationInfo isActive2={isActive2} handleSubmit2={handleSubmit2} eduInfo={eduInfo} />
+      <EducationInfo isActiveEdu={isActiveEdu} handleSubmit2={handleSubmit2} eduInfo={eduInfo} />
     </div>
     <div>
       <h2>Experience information</h2>
-      <ExperienceInfo isActive3={isActive3} handleSubmit3={handleSubmit3} expInfo={expInfo} />
+      <ExperienceInfo isActiveExp={isActiveExp} handleSubmit3={handleSubmit3} expInfo={expInfo} />
     </div>
     </>
     );
 }
 
 function GeneralInfo(
-  {isActive,
+  {isActiveGen,
   handleSubmit,
   genInfo,
   handleEdit}
 ){
-  if(isActive){
+  if(!isActiveGen){
     return(
       <div>
         <form onSubmit={handleSubmit}>
@@ -88,17 +89,19 @@ function GeneralInfo(
           <p>Name: {genInfo.name}</p>
           <p>Email: {genInfo.email}</p>
           <p>Phone Number: {genInfo.phone}</p>
-          <button onClick={handleEdit}>Edit</button>
+          <button type='button' onClick={handleEdit}>Edit</button>
         </div>
       );
     }
 }
 function EducationInfo(
-  isActive2,
+  {
+    isActiveEdu,
   handleSubmit2,
   eduInfo,
-  handleEdit2){
-  if(isActive2){
+  handleEdit2
+  }){
+  if(isActiveEdu){
       return(
         <div>
           <form onSubmit={handleSubmit2}>
@@ -127,12 +130,12 @@ function EducationInfo(
   }
 }
 
-function ExperienceInfo(
-  isActive3,
+function ExperienceInfo({
+  isActiveExp,
   handleSubmit3,
   expInfo,
-  handleEdit3){
-  if(isActive3){
+  handleEdit3}){
+  if(isActiveExp){
     return(
       <div>
         <form onSubmit={handleSubmit3}>
